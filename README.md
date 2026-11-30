@@ -63,6 +63,11 @@ dotnet test E2e4.SlidingBlock.Logic.slnx
 
 See [CONTRIBUTING.md](https://github.com/th3snark/E2e4.SlidingBlock.Logic/blob/master/CONTRIBUTING.md) to help, [CHANGELOG.md](https://github.com/th3snark/E2e4.SlidingBlock.Logic/blob/master/CHANGELOG.md) for what changed, and [SECURITY.md](https://github.com/th3snark/E2e4.SlidingBlock.Logic/blob/master/SECURITY.md) to report a vulnerability.
 
+## Support
+
+The library is free to use. If it is useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/th3snark) or
+[buy me a coffee](https://buymeacoffee.com/th3snark); it is a voluntary tip and nothing is given in return.
+
 ## Licence
 
 MIT, see [LICENSE](https://github.com/th3snark/E2e4.SlidingBlock.Logic/blob/master/LICENSE). No dependencies on `net10.0`, `net11.0` and `net8.0`; `netstandard2.0` needs only `System.Memory`.
