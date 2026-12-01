@@ -1,7 +1,11 @@
 name: CI
 
-# Manual only, to save Actions minutes: `gh workflow run ci.yml --ref <branch>` (Windows minutes cost double).
+# Runs on pushes to master and on pull requests (Actions minutes are free on a public repository). A manual run
+# (`gh workflow run ci.yml --ref <branch> -f ubuntu-26=true`) can add ubuntu-26.04.
 on:
+  push:
+    branches: [ master ]
+  pull_request:
   workflow_dispatch:
     inputs:
       ubuntu-26:
@@ -27,6 +31,8 @@ jobs:
         os: ${{ fromJSON(inputs.ubuntu-26 && '["ubuntu-24.04","ubuntu-26.04","windows-latest"]' || '["ubuntu-24.04","windows-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0  # the version check compares with the release tags
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: |
@@ -78,3 +84,7 @@ jobs:
               Write-Host "Unexpected package dependencies: $($unexpected -join ', ')"
               exit 1
           }
+      - name: Check the version
+        if: matrix.os == 'ubuntu-24.04'
+        shell: pwsh
+        run: eng/Check-Version.ps1 -Package artifacts
