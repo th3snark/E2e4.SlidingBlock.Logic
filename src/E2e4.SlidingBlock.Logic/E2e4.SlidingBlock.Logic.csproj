@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- The one source of the version: the package, the assembly and file versions and the release tag (v<Version>) all follow it.
+         eng/Check-Version.ps1 checks this in CI and when publishing. A prerelease is written 1.2.0-preview.1. -->
+    <Version>1.1.1</Version>
     <TargetFrameworks>net10.0;net11.0;net8.0;netstandard2.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Title>E2e4 Sliding Block Logic</Title>
     <Product>E2e4 Sliding Block Logic</Product>
     <Description>Bitboard engine with allocation-free move generation, and solvers (BFS, A*, IDA*, Dijkstra), for sliding block puzzles: N-puzzle, Klotski, Rush Hour, Soko pushing, railway shunting and polyominoes.</Description>
     <PackageTags>sliding-puzzle;sliding-block;n-puzzle;klotski;rush-hour;sokoban;railway-shunting;polyomino;bitboard;solver</PackageTags>
-    <PackageReleaseNotes>See https://github.com/th3snark/E2e4.SlidingBlock.Logic/releases for what changed in each version.</PackageReleaseNotes>
+    <PackageReleaseNotes>See https://github.com/th3snark/E2e4.SlidingBlock.Logic/blob/master/CHANGELOG.md for what changed in each version.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>

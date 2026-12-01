@@ -44,9 +44,19 @@ The tree must build with 0 warnings (warnings are errors). Run the tests before 
 
 ## CI and releases
 
-- CI runs only when started by hand: `gh workflow run ci.yml --ref <branch>`.
-- A `vX.Y.Z` tag runs `.github/workflows/publish.yml` and publishes to nuget.org, which cannot delete a version. The version is `VersionPrefix` in
-  `Directory.Build.props`. The packed README is rewritten by the `PackReadme` target in the library project file.
+- CI runs on pushes to `master` and on pull requests; a manual run (`gh workflow run ci.yml --ref <branch> -f ubuntu-26=true`) adds
+  ubuntu-26.04. The packed README is rewritten by the `PackReadme` target in the library project file.
+- Releases follow the standard E2e4 library release process, the same in every E2e4 library on nuget.org:
+  - `<Version>` in `src/E2e4.SlidingBlock.Logic/E2e4.SlidingBlock.Logic.csproj` is the one source of the version. `eng/Check-Version.ps1`
+    checks it against `CHANGELOG.md`, the release tags and the packed `.nupkg` in CI, and against the tag in `publish.yml`.
+  - Note user-visible changes under `## [Unreleased]` in `CHANGELOG.md` as they are made.
+  - Prepare a release in a pull request: set `<Version>` (SemVer; a prerelease is `1.2.0-preview.1`) and turn `## [Unreleased]` into
+    `## [<Version>] - <date>`, with an empty `## [Unreleased]` above it. Set `PackageValidationBaselineVersion` to the previous release.
+    `gh workflow run codeql.yml --ref <branch>` scans it beforehand.
+  - **Never create or push a release tag without the maintainer's go-ahead for that version**: nuget.org cannot delete a version. After
+    it, merge the pull request, tag the merge commit `v<Version>` and push the tag.
+  - `publish.yml` then runs CodeQL (a finding stops the release), waits for the maintainer's approval in the `nuget` environment, checks
+    the tag and that the version is not on nuget.org yet, tests, packs and pushes with Trusted Publishing.
 
 ## Trust boundaries
 

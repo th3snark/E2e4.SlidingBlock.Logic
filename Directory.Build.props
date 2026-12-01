@@ -1,7 +1,6 @@
 <Project>
 
   <PropertyGroup>
-    <VersionPrefix>1.1.1</VersionPrefix>
     <Company>E2e4</Company>
     <Authors>th3snark</Authors>
     <Copyright>Copyright &#169; 2026 GitHub: th3snark (E2e4)</Copyright>
