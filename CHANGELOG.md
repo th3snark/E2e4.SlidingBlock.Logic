@@ -4,6 +4,14 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 follows [Semantic Versioning](https://semver.org/). From 1.0.0 a breaking change to the public API comes only with a new major version; the
 [roadmap](docs/roadmap.md#6-compatibility-from-10) says how new features stay compatible.
 
+## [1.1.1] - 2026-12-01
+
+No change to the library; this release updates the package page on nuget.org.
+
+### Changed
+
+- The README has a Support section with links to GitHub Sponsors and Buy Me a Coffee.
+
 ## [1.1.0] - 2026-11-19
 
 ### Added
